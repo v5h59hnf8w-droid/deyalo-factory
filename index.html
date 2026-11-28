@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114"><meta name="description" content="DeYalo Factory OS - إدارة المصنع">
+<link rel="manifest" href="manifest.webmanifest"><title>DeYalo Factory OS</title>
+<style>
+:root{--bg:#0d0e10;--panel:#17191d;--panel2:#202329;--gold:#c9a45c;--text:#f5f3ee;--muted:#9da2aa;--line:#2b2e35;--green:#65c18b;--red:#e07878}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;z-index:5;background:#111214ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;color:var(--gold);letter-spacing:.6px}.brand span{color:#eee}.sub{font-size:11px;color:var(--muted);margin-top:3px}
+main{max-width:1100px;margin:auto;padding:16px 14px 100px}.topline{display:flex;justify-content:space-between;align-items:center;margin:12px 0 18px}.topline h1{font-size:22px;margin:0 0 5px}.muted{color:var(--muted);font-size:13px}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 15px}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 14px;border-radius:12px;font-weight:700}.tab.active{background:var(--gold);color:#17130b;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:linear-gradient(145deg,var(--panel),#141619);border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0}.metric{font-size:23px;font-weight:850;margin:8px 0 3px}.gold{color:var(--gold)}.section{margin:22px 0 10px;font-size:16px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{background:var(--gold);color:#16120a;border:0;border-radius:11px;padding:11px 14px;font-weight:850;cursor:pointer}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.danger{background:#4b2424;color:#ffdede}.btn:disabled{opacity:.45;cursor:not-allowed}
+.list{display:flex;flex-direction:column;gap:9px}.item{padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:12px}.item strong{display:block;margin-bottom:4px}.item small{color:var(--muted)}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);background:#101216;color:var(--text);border-radius:10px;font-size:15px;margin:6px 0 12px}textarea{min-height:76px;resize:vertical}label{font-size:13px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.notice{font-size:12px;color:#d6c49e;background:#2a2418;border:1px solid #51442c;border-radius:12px;padding:12px;line-height:1.8;margin-top:14px}.status{font-size:12px;padding:5px 8px;border-radius:20px;background:#2a2c30;color:#ddd}.status.ok{background:#183323;color:#9de0b5}.status.bad{background:#402323;color:#ffc0c0}.hidden{display:none!important}.auth{max-width:440px;margin:7vh auto;padding:20px}.auth .card{padding:22px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#111214f2;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:6}.bottom button{background:none;border:0;color:var(--muted);font-size:12px}.bottom button span{display:block;font-size:19px;margin-bottom:3px}.bottom button.active{color:var(--gold)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--gold)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}nav{flex-wrap:wrap}.bottom{display:none}.auth{margin-top:10vh}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">DeYalo <span>FACTORY OS</span></div><div class="sub">نظام إدارة المصنع والإنتاج</div></div><div class="row"><span id="connection" class="status bad">غير متصل</span><button id="logout" class="btn secondary hidden">خروج</button></div></header>
+<section id="auth" class="auth">
+ <div class="card"><div class="brand" style="font-size:21px">DEYALO FACTORY OS</div><h2>تسجيل الدخول</h2><p class="muted">سجّل الدخول بحساب المصنع للوصول إلى لوحة الإدارة.</p>
+ <form id="loginForm"><label>البريد الإلكتروني</label><input name="email" type="email" required placeholder="name@example.com"><label>كلمة المرور</label><input name="password" type="password" required placeholder="••••••••"><button class="btn" style="width:100%">دخول</button></form>
+ <div class="notice">أول استخدام: أنشئ مشروع قاعدة البيانات، نفّذ ملف <b>database.sql</b>، ثم أضف بيانات الاتصال في ملف <b>config.js</b>. أنشئ حسابك من لوحة Supabase Auth، وبعدها عيّن دورك CEO من SQL كما هو موضح في README.</div>
+ </div>
+</section>
+<main id="app" class="hidden">
+ <div class="topline"><div><h1 id="pageTitle">لوحة التحكم</h1><div class="muted" id="userLine">مرحبًا</div></div><div class="gold" style="font-weight:900">DY / 01</div></div>
+ <nav id="tabs">
+ <button class="tab active" data-page="home">الرئيسية</button><button class="tab" data-page="inventory">المخزون</button><button class="tab" data-page="production">الإنتاج</button><button class="tab" data-page="finance">الحسابات</button><button class="tab" data-page="sales">المبيعات</button><button class="tab" data-page="staff">الفريق</button><button class="tab" data-page="reports">التقارير</button><button class="tab" data-page="settings">الإعدادات</button>
+ </nav><section id="view"></section>
+ <div class="notice">تنبيه تشغيلي: راجع أذون الصرف والاستلام والجرد الفعلي بانتظام. الأرقام المعروضة تعتمد على البيانات التي يسجلها الفريق.</div>
+</main>
+<div class="bottom hidden" id="bottom"><button data-page="home" class="active"><span>⌂</span>الرئيسية</button><button data-page="inventory"><span>▤</span>المخزون</button><button data-page="production"><span>⚙</span>الإنتاج</button><button data-page="finance"><span>₪</span>الحسابات</button></div>
+<script type="module" src="app.js"></script>
+</body></html>

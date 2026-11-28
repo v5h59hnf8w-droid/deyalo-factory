@@ -1,0 +1,10 @@
+{
+  "name": "DeYalo Factory OS",
+  "short_name": "DeYalo OS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d0e10",
+  "theme_color": "#101114",
+  "lang": "ar",
+  "dir": "rtl"
+}
